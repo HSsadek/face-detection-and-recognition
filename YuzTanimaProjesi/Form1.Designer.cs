@@ -42,30 +42,34 @@
             // 
             // picCamera
             // 
+            picCamera.BorderStyle = BorderStyle.FixedSingle;
             picCamera.Location = new Point(12, 12);
             picCamera.Name = "picCamera";
-            picCamera.Size = new Size(647, 464);
+            picCamera.Size = new Size(931, 510);
+            picCamera.SizeMode = PictureBoxSizeMode.StretchImage;
             picCamera.TabIndex = 0;
             picCamera.TabStop = false;
             // 
             // btnStart
             // 
-            btnStart.Location = new Point(721, 71);
+            btnStart.BackColor = Color.FromArgb(128, 255, 128);
+            btnStart.Location = new Point(958, 82);
             btnStart.Name = "btnStart";
-            btnStart.Size = new Size(75, 23);
+            btnStart.Size = new Size(75, 30);
             btnStart.TabIndex = 1;
             btnStart.Text = "start";
-            btnStart.UseVisualStyleBackColor = true;
+            btnStart.UseVisualStyleBackColor = false;
             btnStart.Click += btnStart_Click;
             // 
             // btnStop
             // 
-            btnStop.Location = new Point(721, 127);
+            btnStop.BackColor = Color.Red;
+            btnStop.Location = new Point(958, 118);
             btnStop.Name = "btnStop";
-            btnStop.Size = new Size(75, 23);
+            btnStop.Size = new Size(75, 31);
             btnStop.TabIndex = 2;
             btnStop.Text = "stop";
-            btnStop.UseVisualStyleBackColor = true;
+            btnStop.UseVisualStyleBackColor = false;
             btnStop.Click += btnStop_Click;
             // 
             // timer1
@@ -75,39 +79,45 @@
             // 
             // txtAd
             // 
-            txtAd.Location = new Point(947, 57);
+            txtAd.BackColor = Color.White;
+            txtAd.BorderStyle = BorderStyle.None;
+            txtAd.ForeColor = Color.Black;
+            txtAd.Location = new Point(1062, 48);
+            txtAd.Multiline = true;
             txtAd.Name = "txtAd";
-            txtAd.Size = new Size(193, 26);
+            txtAd.Size = new Size(193, 41);
             txtAd.TabIndex = 3;
             // 
             // btnYuzEkle
             // 
-            btnYuzEkle.Location = new Point(947, 99);
+            btnYuzEkle.BackColor = Color.FromArgb(128, 255, 128);
+            btnYuzEkle.Location = new Point(1062, 105);
             btnYuzEkle.Name = "btnYuzEkle";
             btnYuzEkle.Size = new Size(193, 59);
             btnYuzEkle.TabIndex = 4;
-            btnYuzEkle.Text = "Ekle";
-            btnYuzEkle.UseVisualStyleBackColor = true;
+            btnYuzEkle.Text = "Add";
+            btnYuzEkle.UseVisualStyleBackColor = false;
             btnYuzEkle.Click += btnYuzEkle_Click;
             // 
             // btnEgit
             // 
-            btnEgit.Location = new Point(947, 195);
+            btnEgit.BackColor = Color.FromArgb(255, 128, 0);
+            btnEgit.Location = new Point(1062, 181);
             btnEgit.Name = "btnEgit";
             btnEgit.Size = new Size(193, 59);
             btnEgit.TabIndex = 5;
-            btnEgit.Text = "Mdeli Eğit";
-            btnEgit.UseVisualStyleBackColor = true;
+            btnEgit.Text = "Train Model";
+            btnEgit.UseVisualStyleBackColor = false;
             btnEgit.Click += btnEgit_Click;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(878, 60);
+            label1.Location = new Point(949, 60);
             label1.Name = "label1";
-            label1.Size = new Size(63, 19);
+            label1.Size = new Size(107, 19);
             label1.TabIndex = 6;
-            label1.Text = "AD girin ";
+            label1.Text = "Enter The Name";
             // 
             // Form1
             // 

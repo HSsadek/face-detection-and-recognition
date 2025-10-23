@@ -1,7 +1,7 @@
 using Emgu.CV;
-using Emgu.CV.Structure;
 using Emgu.CV.CvEnum;
 using Emgu.CV.Face;
+using Emgu.CV.Structure;
 using Emgu.CV.Util;
 using Newtonsoft.Json;
 using System;
@@ -10,6 +10,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace YuzTanimaProjesi
 {
@@ -38,6 +39,29 @@ namespace YuzTanimaProjesi
 
         private void Form1_Load(object sender, EventArgs e)
         {
+
+            capture = new VideoCapture(0);
+            faceDetector = new CascadeClassifier("haarcascade_frontalface_default.xml");
+            isCapturing = true;
+            timer1.Start();
+
+            // TextBox tasarımı
+            txtAd.BorderStyle = BorderStyle.None;
+            Panel underline = new Panel();
+            underline.Height = 2;
+            underline.Width = txtAd.Width;
+            underline.BackColor = Color.DodgerBlue;
+            underline.Location = new Point(txtAd.Left, txtAd.Bottom - 1);
+            this.Controls.Add(underline);
+
+
+
+
+
+
+
+
+
             recognizer = new LBPHFaceRecognizer();
 
             // Modeli yükle
@@ -79,7 +103,7 @@ namespace YuzTanimaProjesi
 
                         foreach (var face in faces)
                         {
-                            image.Draw(face, new Bgr(Color.Red), 2);
+                            image.Draw(face, new Bgr(Color.Red), 3);
 
                             if (isTrained)
                             {
@@ -90,8 +114,8 @@ namespace YuzTanimaProjesi
                                 if (result.Distance < 100 && labelsMap.ContainsKey(result.Label))
                                     name = labelsMap[result.Label];
 
-                                string text = $"Gordugum kisi: {name} (Mesafe: {result.Distance:F0})";
-                                image.Draw(text, new Point(face.X - 10, face.Y - 20), FontFace.HersheyComplex, 0.7, new Bgr(Color.Red));
+                                string text = $"The name of the person I saw : {name} (Mesafe: {result.Distance:F0})";
+                                image.Draw(text, new Point(face.X - 10, face.Y - 20), FontFace.HersheyComplex, 0.5, new Bgr(Color.Red));
                             }
                         }
 
